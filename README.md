@@ -40,6 +40,10 @@ The default run is headless. To watch the browser, set `HEADED=1` before the tes
 
 A successful suite prints three test names ending in `ok`, then `Ran 3 tests` and `OK`. A failed assertion or launch error causes a non-zero exit code. This is expected output, not a claimed execution log.
 
+## Run in GitHub Actions
+
+Open **Actions → Sauce Demo Login QA → Run workflow**, select `main`, and click **Run workflow**. This manually starts a single Ubuntu runner, installs the pinned Python package and Chromium, then runs all three tests. It does not schedule recurring runs.
+
 ## Design choices
 
 - A fresh browser context is used per test, so prior sessions and the cart cannot affect results.
@@ -50,6 +54,6 @@ A successful suite prints three test names ending in `ok`, then `Ran 3 tests` an
 
 ## Verification and AI disclosure
 
-On 29 December 2026 (IST), the three login outcomes were independently checked in a live cloud Chrome session: valid credentials reached the product inventory, and both negative cases displayed exactly the messages listed above. The standalone test source was syntax-checked. A full standalone run was blocked in that environment because the Playwright Chromium download returned HTTP 403. Run the commands above on a normal development machine before claiming an automated pass.
+On 29 December 2026 (IST), the three login outcomes were independently checked in a live cloud Chrome session: valid credentials reached the product inventory, and both negative cases displayed exactly the messages listed above. The standalone test source was syntax-checked. The cloud workstation could not download Chromium (HTTP 403), so the same test suite was executed in GitHub Actions instead. **All three automated tests passed** on 29 December 2026: 3 tests in 2.607 seconds; workflow successful in 1m 13s. [Inspect the actual GitHub Actions run and logs](https://github.com/Devansh1Singh/sauce-demo-login-qa/actions/runs/52370440111/job/161984976163).
 
 ChatGPT assisted with the test implementation, the live UI checks and README. The applicant should review and be ready to explain each assertion. No load or security testing is performed.
